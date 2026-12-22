@@ -1,8 +1,9 @@
 """Tests for the upstream schemas."""
 
 import pytest
-from brokerage_service_api.schemas.upstream import AnnotationSearchRequest
 from pydantic import ValidationError
+
+from brokerage_service_api.schemas.upstream import AnnotationSearchRequest
 
 
 def test_annotation_search_request_with_missing_fields() -> None:

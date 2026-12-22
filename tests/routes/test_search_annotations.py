@@ -2,9 +2,10 @@
 
 import httpx
 import pytest
+from pytest_mock import MockerFixture
+
 from brokerage_service_api.models.search_model import SearchResults
 from brokerage_service_api.utilities.search_compiler import InvalidPageNumberError
-from pytest_mock import MockerFixture
 
 
 @pytest.mark.anyio

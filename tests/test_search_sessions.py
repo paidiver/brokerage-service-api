@@ -8,6 +8,9 @@ from uuid import UUID
 
 import httpx
 import pytest
+from fakeredis import FakeAsyncRedis, FakeServer
+from pydantic import TypeAdapter
+
 from brokerage_service_api.api.app import create_app
 from brokerage_service_api.schemas.search_session import SearchSessionRequest
 from brokerage_service_api.schemas.source import SourceConfig
@@ -15,8 +18,6 @@ from brokerage_service_api.schemas.upstream import PaginatedSearchResultItemList
 from brokerage_service_api.utilities.search_session_store import SessionError
 from brokerage_service_api.utilities.search_sessions import SearchSessions
 from brokerage_service_api.utilities.source import SourceRegistry
-from fakeredis import FakeAsyncRedis, FakeServer
-from pydantic import TypeAdapter
 
 # Fixture sizes and HTTP codes are literal expectations, not implementation constants.
 # ruff: noqa: PLR2004

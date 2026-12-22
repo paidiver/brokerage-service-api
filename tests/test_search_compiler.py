@@ -5,6 +5,11 @@ from types import SimpleNamespace
 
 import httpx
 import pytest
+from fastapi import HTTPException
+from pydantic import HttpUrl
+from pytest_mock import MockerFixture
+from starlette.requests import Request
+
 from brokerage_service_api.models.search_model import Result, SearchResults, Summary
 from brokerage_service_api.schemas.source import SourceConfig
 from brokerage_service_api.schemas.upstream import AnnotationSearchRequest
@@ -13,10 +18,6 @@ from brokerage_service_api.utilities.search_compiler import (
     AnnotationsAPIFetcher,
     fetch_combined_results_from_annotation_apis,
 )
-from fastapi import HTTPException
-from pydantic import HttpUrl
-from pytest_mock import MockerFixture
-from starlette.requests import Request
 
 
 @pytest.fixture(name="mock_response_for_558")

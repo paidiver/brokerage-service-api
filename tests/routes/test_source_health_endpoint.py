@@ -5,12 +5,13 @@ from __future__ import annotations
 from unittest.mock import AsyncMock, patch
 
 import pytest
+from fastapi.testclient import TestClient
+from starlette import status
+
 from brokerage_service_api.api.app import app
 from brokerage_service_api.schemas.source import SourceConfig
 from brokerage_service_api.upstream.annotations import UpstreamError, UpstreamResponse
 from brokerage_service_api.utilities.source import check_source_health
-from fastapi.testclient import TestClient
-from starlette import status
 
 
 @pytest.fixture

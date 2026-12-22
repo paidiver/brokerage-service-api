@@ -12,6 +12,4 @@ jobs:
   ci:
     permissions:
       contents: read
-    uses: paidiver/brokerage-service/.github/workflows/reusable-python-tox-ci.yml@main
-    with:
-      environments: '["lint", "py313", "build"]'
+    uses: paidiver/brokerage-service/.github/workflows/reusable-python-uv-ci.yml@main

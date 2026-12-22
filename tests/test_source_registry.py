@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import pytest
+
 from brokerage_service_api.utilities.source import get_source_registry
 
 

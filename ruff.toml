@@ -60,7 +60,10 @@ explicit-preview-rules = true
 # Allow fix for all enabled rules (when `--fix`) is provided.
 fixable = ["ALL"]
 
-ignore = ["D105", "D107"]  # Ignore missing docstring in magic method and missing docstring in __init__
+ignore = ["D105", "D107", "UP046"]  # Retain explicit Generic bases in public response models.
+
+[lint.per-file-ignores]
+"tests/**/*.py" = ["PLC0415"]  # Some test-only dependencies are intentionally imported inside tests.
 
 [lint.pydocstyle]
 convention = "google"

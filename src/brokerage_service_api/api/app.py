@@ -50,7 +50,7 @@ def create_app() -> FastAPI:
     """
 
     @asynccontextmanager
-    async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
+    async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
         """Lifespan context manager for the FastAPI application to load sources."""
         try:
             app.state.sources = get_source_registry().list()

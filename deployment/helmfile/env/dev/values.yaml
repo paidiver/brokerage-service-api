@@ -23,4 +23,4 @@ image:
 
 env:
   bodcAnnotationsApiUrl: "https://annotations.bodc.ac.uk/api"
-  jnccAnnotationsApiUrl: "https://annotations-api-jncc.atlantis-viz.online/api"
+  jnccAnnotationsApiUrl: "https://paidiver.jncc.gov.uk/api"

@@ -6,13 +6,13 @@ import os
 from collections.abc import Iterable
 
 import pytest
+from dotenv import load_dotenv
+from starlette import status
+
 from brokerage_service_api.schemas.source import SourceConfig
 from brokerage_service_api.schemas.upstream import AnnotationSearchParams, PaginationParams
 from brokerage_service_api.upstream import AnnotationApiClient, UpstreamResponse
 from brokerage_service_api.utilities.source import get_source_registry
-from dotenv import load_dotenv
-from starlette import status
-
 from tests.utils.load_seed_data import load_expected_seed_data
 
 load_dotenv()

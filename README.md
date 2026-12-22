@@ -56,7 +56,6 @@ The service provides one API over multiple annotation sources, including source 
 │       └── upstream # Clients for upstream services
 ├── tests # Test suite
 │   └── __init__.py
-└── tox.ini
 ```
 
 ### Dependency Management
@@ -268,31 +267,38 @@ uv run --locked uvicorn brokerage_service_api.api.app:app --reload --port 8020
 
 ## Development Workflow
 
-### Formatting
+### Formatting and linting
 
-Format code using Ruff:
+Install the lint tools and format code with Ruff:
 
 ```bash
-docker compose -f docker/docker-compose.yml run --rm app tox -e format
+uv sync --locked --only-group lint
+uv run --locked --only-group lint ruff format .
 ```
 
-### Linting
-
-Run lint checks:
+Check formatting and lint:
 
 ```bash
-docker compose -f docker/docker-compose.yml run --rm app tox -e lint
+uv run --locked --only-group lint ruff format --check .
+uv run --locked --only-group lint ruff check .
 ```
 
 ### Tests
 
-Run the test suite with coverage:
+Run the test suite:
 
 ```bash
-docker compose -f docker/docker-compose.yml run --rm app tox -e py313
+uv sync --locked --only-group test
+uv run --locked --only-group test pytest -ra -v
 ```
 
-Coverage reports are written to `coverage_reports/`.
+Compose uses the same direct pytest and Ruff commands in its development image:
+
+```bash
+docker compose -f docker/docker-compose.yml run --build --rm app pytest -ra -v
+docker compose -f docker/docker-compose.yml run --build --rm app ruff check .
+docker compose -f docker/docker-compose.yml run --build --rm app ruff format --check .
+```
 
 
 ## API Examples

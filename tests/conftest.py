@@ -4,10 +4,11 @@ from collections.abc import AsyncGenerator, Generator
 
 import httpx
 import pytest
-from brokerage_service_api.api.app import create_app
-from brokerage_service_api.schemas.source import SourceConfig
 from fastapi import FastAPI, Request
 from pytest_mock import MockerFixture
+
+from brokerage_service_api.api.app import create_app
+from brokerage_service_api.schemas.source import SourceConfig
 
 DEFAULT_PORT = 8000
 
@@ -19,7 +20,7 @@ def anyio_backend() -> str:
 
 
 @pytest.fixture
-def app() -> Generator[FastAPI, None, None]:
+def app() -> Generator[FastAPI]:
     """Create a FastAPI app with the DB dependency overridden.
 
     Yields:
@@ -33,7 +34,7 @@ def app() -> Generator[FastAPI, None, None]:
 
 
 @pytest.fixture
-async def client(app: FastAPI) -> AsyncGenerator[httpx.AsyncClient, None]:
+async def client(app: FastAPI) -> AsyncGenerator[httpx.AsyncClient]:
     """Provide a FastAPI test client.
 
     Args:

@@ -7,6 +7,9 @@ from typing import Any
 
 import httpx
 import pytest
+from pydantic import ValidationError
+from starlette import status
+
 from brokerage_service_api.schemas.source import SourceConfig
 from brokerage_service_api.schemas.upstream import AnnotationOrderBy
 from brokerage_service_api.upstream import (
@@ -15,8 +18,6 @@ from brokerage_service_api.upstream import (
     PaginationParams,
     TaxaNamePartParams,
 )
-from pydantic import ValidationError
-from starlette import status
 
 COD_APHIA_ID = 126436
 

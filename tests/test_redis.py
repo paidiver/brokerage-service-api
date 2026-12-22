@@ -4,10 +4,11 @@ from http import HTTPStatus
 from unittest.mock import AsyncMock
 
 import pytest
-from brokerage_service_api.api.app import create_app
-from brokerage_service_api.utilities.redis import create_redis_client, get_redis
 from fastapi import Request
 from redis.asyncio import Redis
+
+from brokerage_service_api.api.app import create_app
+from brokerage_service_api.utilities.redis import create_redis_client, get_redis
 
 
 @pytest.mark.anyio

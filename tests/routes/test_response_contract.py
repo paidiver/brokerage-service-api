@@ -7,12 +7,13 @@ from urllib.parse import parse_qs, urlsplit
 
 import httpx
 import pytest
+from fastapi import Request
+
 from brokerage_service_api.api.app import create_app
 from brokerage_service_api.models.search_model import Result, Results
 from brokerage_service_api.schemas.source import SourceConfig
 from brokerage_service_api.schemas.upstream import AnnotationExportData, TaxaCollection
 from brokerage_service_api.utilities.search_compiler import results_with_pagination_applied
-from fastapi import Request
 
 
 @pytest.mark.anyio

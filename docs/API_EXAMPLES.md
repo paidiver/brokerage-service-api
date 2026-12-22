@@ -68,16 +68,17 @@ import httpx
 
 router = APIRouter()
 
+
 @router.get("/api/data/{source_id}")
 async def fetch_upstream_data(source_id: str, request: Request):
     # 1. Access the immutable global registry from state
     sources_config = request.app.state.sources
-    
+
     # 2. Look up the specific source (e.g., 'bodc' or 'jncc')
     source = next((source for source in sources_config if source.name == source_id), None)
     if not source or not source.enabled:
         raise HTTPException(status_code=404, detail=f"Source '{source_id}' not found or is disabled.")
-        
+
     # The 'source' object is an instance of your validated SourceConfig model
     return {"message": f"Successfully retrieved configuration for {source.label}"}
 ```

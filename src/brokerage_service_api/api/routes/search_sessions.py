@@ -52,7 +52,7 @@ async def service(request: Request) -> AsyncIterator[SearchSessions]:
 SessionService = Annotated[SearchSessions, Depends(service)]
 
 
-def page_response(  # noqa: PLR0913
+def page_response(  # noqa: PLR0913, PLR0917 -- Keep the response helper's explicit inputs.
     request: Request,
     response: Response,
     sessions: SearchSessions,

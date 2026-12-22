@@ -6,10 +6,11 @@ from typing import TYPE_CHECKING
 from unittest.mock import AsyncMock, patch
 
 import pytest
+from starlette import status
+
 from brokerage_service_api.schemas.source import SourceConfig
 from brokerage_service_api.schemas.upstream import TaxaCollection, TaxaNamePartParams, TaxonWormsLike
 from brokerage_service_api.upstream.annotations import UpstreamResponse
-from starlette import status
 
 if TYPE_CHECKING:
     import httpx as httpx_type
