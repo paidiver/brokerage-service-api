@@ -288,8 +288,8 @@ uv run --locked --only-group lint ruff check .
 Run the test suite:
 
 ```bash
-uv sync --locked --only-group test
-uv run --locked --only-group test pytest -ra -v
+uv sync --locked --no-default-groups --group test
+uv run --locked --no-default-groups --group test pytest -ra -v
 ```
 
 Compose uses the same direct pytest and Ruff commands in its development image:
